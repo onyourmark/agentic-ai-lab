@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Agentic AI Research Lab — Northeastern University</title>
+<link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,400;8..60,600;8..60,700&family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1a1a2e;
+    --body: #3d3d5c;
+    --muted: #6b6b8a;
+    --accent: #c41230;
+    --accent-light: #e8d5d9;
+    --bg: #faf9f7;
+    --card-bg: #ffffff;
+    --border: #e8e6e1;
+    --max-w: 820px;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--body);
+    line-height: 1.7;
+    font-size: 16px;
+  }
+
+  header {
+    border-bottom: 1px solid var(--border);
+    padding: 2rem 2rem 1.8rem;
+    background: var(--card-bg);
+  }
+
+  header .inner {
+    max-width: var(--max-w);
+    margin: 0 auto;
+  }
+
+  .uni-tag {
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--accent);
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  h1 {
+    font-family: 'Source Serif 4', serif;
+    font-size: 2.2rem;
+    font-weight: 700;
+    color: var(--ink);
+    line-height: 1.2;
+    margin-bottom: 0.4rem;
+  }
+
+  header p.subtitle {
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  main {
+    max-width: var(--max-w);
+    margin: 0 auto;
+    padding: 2.5rem 2rem 4rem;
+  }
+
+  section { margin-bottom: 2.8rem; }
+
+  h2 {
+    font-family: 'Source Serif 4', serif;
+    font-size: 1.35rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 2px solid var(--accent);
+    display: inline-block;
+  }
+
+  h2::after {
+    content: '';
+    display: block;
+  }
+
+  .section-content {
+    margin-top: 0.2rem;
+  }
+
+  p { margin-bottom: 1rem; }
+
+  .card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1.4rem 1.6rem;
+    margin-bottom: 1rem;
+  }
+
+  .card h3 {
+    font-family: 'DM Sans', sans-serif;
+    font-size: 1.05rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.3rem;
+  }
+
+  .card .tag {
+    display: inline-block;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    padding: 0.15rem 0.5rem;
+    border-radius: 3px;
+    font-weight: 600;
+    margin-bottom: 0.5rem;
+  }
+
+  .tag.active { background: #e6f4ea; color: #1a7f37; }
+  .tag.developing { background: #fff3e0; color: #b35c00; }
+
+  .card p { margin-bottom: 0; font-size: 0.92rem; color: var(--body); }
+
+  .member {
+    display: flex;
+    gap: 1rem;
+    align-items: flex-start;
+    margin-bottom: 1.4rem;
+  }
+
+  .member-icon {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--accent-light);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    color: var(--accent);
+    font-size: 0.85rem;
+    flex-shrink: 0;
+    margin-top: 0.15rem;
+  }
+
+  .member-info h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    color: var(--ink);
+    margin-bottom: 0.1rem;
+  }
+
+  .member-info .role {
+    font-size: 0.82rem;
+    color: var(--muted);
+    margin-bottom: 0.3rem;
+  }
+
+  .member-info p {
+    font-size: 0.9rem;
+    margin-bottom: 0;
+  }
+
+  .research-areas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.8rem;
+  }
+
+  .area {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 1rem 1.2rem;
+    font-size: 0.92rem;
+  }
+
+  .area strong {
+    display: block;
+    color: var(--ink);
+    margin-bottom: 0.2rem;
+    font-weight: 600;
+  }
+
+  .area span { color: var(--muted); font-size: 0.85rem; }
+
+  .contact-line {
+    font-size: 0.92rem;
+    color: var(--body);
+  }
+
+  .contact-line a {
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid var(--accent-light);
+  }
+
+  .contact-line a:hover {
+    border-bottom-color: var(--accent);
+  }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 1.5rem 2rem;
+    text-align: center;
+    font-size: 0.8rem;
+    color: var(--muted);
+  }
+
+  @media (max-width: 600px) {
+    h1 { font-size: 1.6rem; }
+    .research-areas { grid-template-columns: 1fr; }
+    main { padding: 1.5rem 1.2rem 3rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="inner">
+    <div class="uni-tag">Northeastern University · Arlington, VA</div>
+    <h1>Agentic AI Research Lab</h1>
+    <p class="subtitle">Systematic approaches to AI architecture, multi-agent systems, and automated ML</p>
+  </div>
+</header>
+
+<main>
+
+  <section>
+    <h2>About</h2>
+    <div class="section-content">
+      <p>The Agentic AI Research Lab is a cross-campus research group at Northeastern University, meeting weekly with participants from the Arlington, Miami, and Seattle campuses. We focus on applied AI systems—building tools and methods that make neural network development more systematic, scalable, and reproducible.</p>
+      <p>Our work spans automated ML pipelines, multi-agent architectures, and systematic approaches to neural architecture innovation. We emphasize engineering-driven research: building real systems, running large-scale experiments, and validating results rigorously across multiple random seeds and conditions.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Research Areas</h2>
+    <div class="research-areas">
+      <div class="area">
+        <strong>Automated Architecture Search</strong>
+        <span>Systematic methods for discovering novel neural network improvements through large-scale experimentation</span>
+      </div>
+      <div class="area">
+        <strong>Multi-Agent Systems</strong>
+        <span>Cooperative agent architectures for real-world applications in education and civic services</span>
+      </div>
+      <div class="area">
+        <strong>ML Pipeline Engineering</strong>
+        <span>Cloud-parallel experiment infrastructure for reproducible, fault-tolerant research at scale</span>
+      </div>
+      <div class="area">
+        <strong>Reward Model Dynamics</strong>
+        <span>Investigation of RLHF training dynamics and reward model behavior</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Current Projects</h2>
+    <div class="section-content">
+
+      <div class="card">
+        <span class="tag active">Active</span>
+        <h3>ATLAS — Automated Testing of Learned Adaptation Space</h3>
+        <p>A pipeline for automated discovery and evaluation of novel architectural modifications to neural networks. ATLAS generates candidate modifications, evaluates each through full training runs on cloud GPUs, and identifies which reliably improve performance across multiple random seeds. Tested across three model architectures with 170+ candidates evaluated. Targeting NeurIPS 2026.</p>
+      </div>
+
+      <div class="card">
+        <span class="tag active">Active</span>
+        <h3>Multi-Agent Housing Assistance System</h3>
+        <p>A cooperative multi-agent system designed to assist users navigating housing-related decisions, built by lab students as a capstone project in applied AI.</p>
+      </div>
+
+      <div class="card">
+        <span class="tag active">Active</span>
+        <h3>AI Educational Tutoring Agent</h3>
+        <p>An intelligent tutoring system using multi-agent coordination to deliver personalized learning support for university-level coursework.</p>
+      </div>
+
+      <div class="card">
+        <span class="tag developing">In Development</span>
+        <h3>RLHF Reward Model Analysis</h3>
+        <p>Investigating the dynamics of reward models in reinforcement learning from human feedback, in collaboration with graduate student Maier Shi. Preparing for ICML 2026 workshop submission.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>People</h2>
+    <div class="section-content">
+
+      <div class="member">
+        <div class="member-icon">WC</div>
+        <div class="member-info">
+          <h3>William Claster</h3>
+          <div class="role">Lab Director · Associate Teaching Professor, Northeastern University</div>
+          <p>William teaches graduate courses in data science (INFO 6105) and Python programming (INFO 5002) at Northeastern's Arlington campus and serves as Associate Director of the MGEN program. Before Northeastern, he spent roughly 30 years as a professor in Japan, holding positions at Ritsumeikan Asia Pacific University (Professor Emeritus), Sophia University, Waseda University, and Temple University Japan. His research centers on developing systematic approaches to neural architecture innovation.</p>
+        </div>
+      </div>
+
+      <div class="member">
+        <div class="member-icon">MS</div>
+        <div class="member-info">
+          <h3>Maier Shi</h3>
+          <div class="role">Graduate Researcher</div>
+          <p>Collaborating on RLHF reward model dynamics research. Preparing work for ICML 2026 workshop submission.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section>
+    <h2>Teaching</h2>
+    <div class="section-content">
+      <p><strong>INFO 6105 — Data Science Engineering Methods and Tools</strong><br>Graduate course covering applied machine learning, data pipelines, and practical model development.</p>
+      <p><strong>INFO 5002 — Introduction to Python</strong><br>Graduate-level Python programming for data science and software engineering applications.</p>
+    </div>
+  </section>
+
+  <section>
+    <h2>Contact</h2>
+    <div class="section-content">
+      <p class="contact-line">The Agentic AI Research Lab meets weekly and welcomes graduate students from any Northeastern campus. If you are interested in joining or collaborating, please contact William Claster through <a href="https://www.northeastern.edu">Northeastern University</a>.</p>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  &copy; 2026 Agentic AI Research Lab · Northeastern University · Arlington, VA
+</footer>
+
+</body>
+</html>
